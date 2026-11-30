@@ -3,6 +3,12 @@ using System;
 
 public class GameEvents
 {
+    public static event Action<bool> OnPauseChanged;
+
+    public static void RaisePauseChanged(bool isPaused)
+    {
+        OnPauseChanged?.Invoke(isPaused);
+    }
     public static void RaiseGoalReached()
     {
         OnGoalReached?.Invoke();
