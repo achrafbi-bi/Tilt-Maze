@@ -27,12 +27,11 @@ namespace TiltMaze
         private void OnDisable()
         {
             if (pauseAction != null) pauseAction.action.performed -= OnPausePressed;
-            if (_paused) SetPaused(false);   // jamais de scène suivante figée
+            if (_paused) SetPaused(false);   
         }
 
         private void OnPausePressed(InputAction.CallbackContext context) => SetPaused(!_paused);
 
-        // Boutons : à relier dans l'événement OnClick.
         public void Resume() => SetPaused(false);
 
         public void Restart()
@@ -47,7 +46,7 @@ namespace TiltMaze
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else
-            Application.Quit();
+            AppQuit.Quit();
 #endif
         }
 
