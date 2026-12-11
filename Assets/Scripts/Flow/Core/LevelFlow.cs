@@ -32,6 +32,7 @@ namespace TiltMaze
 
             timer.StartTimer();
             GameEvents.RaiseLevelStarted(levelNumber);
+            GameEvents.RaiseMaxTiltChanged(TiltSettings.MaxTilt);
         }
 
         private void OnGoalReached()

@@ -9,7 +9,7 @@ namespace TiltMaze
         [SerializeField] private GameObject panel;
         [SerializeField] private TMP_Text resultText;
         [SerializeField] private Button nextButton;
-        [SerializeField] private GameObject finalMessage;   // visible après le dernier niveau seulement
+        [SerializeField] private GameObject finalMessage;
 
         private void Awake()
         {
@@ -36,7 +36,6 @@ namespace TiltMaze
             panel.SetActive(true);
         }
 
-        // Boutons : à relier dans l'événement OnClick.
         public void Next() => LevelLoader.LoadNext();
         public void Restart() => LevelLoader.Restart();
         public void Menu() => LevelLoader.LoadMenu();

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace TiltMaze
 {
@@ -7,6 +8,7 @@ namespace TiltMaze
     {
         [SerializeField] private InputActionReference pauseAction;
         [SerializeField] private GameObject panel;
+        [SerializeField] private Slider tiltSlider;
 
         private bool _paused;
 
@@ -15,6 +17,17 @@ namespace TiltMaze
             if (pauseAction == null) Debug.LogError(name + " : le champ 'pauseAction' est vide", this);
             if (panel == null) Debug.LogError(name + " : le champ 'panel' est vide", this);
             else panel.SetActive(false);
+
+            if (tiltSlider == null)
+            {
+                Debug.LogError(name + " : le champ 'tiltSlider' est vide", this);
+            }
+            else
+            {
+                tiltSlider.minValue = TiltLimit.Min;
+                tiltSlider.maxValue = TiltLimit.Max;
+                tiltSlider.onValueChanged.AddListener(OnTiltSliderChanged);
+            }
         }
 
         private void OnEnable()
@@ -27,7 +40,13 @@ namespace TiltMaze
         private void OnDisable()
         {
             if (pauseAction != null) pauseAction.action.performed -= OnPausePressed;
-            if (_paused) SetPaused(false);   
+            if (_paused) SetPaused(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (tiltSlider != null)
+                tiltSlider.onValueChanged.RemoveListener(OnTiltSliderChanged);
         }
 
         private void OnPausePressed(InputAction.CallbackContext context) => SetPaused(!_paused);
@@ -54,8 +73,17 @@ namespace TiltMaze
         {
             _paused = paused;
             Time.timeScale = paused ? 0f : 1f;
+
+            if (paused && tiltSlider != null)
+                tiltSlider.value = TiltSettings.MaxTilt;
+
             if (panel != null) panel.SetActive(paused);
             GameEvents.RaisePauseChanged(paused);
+        }
+
+        private void OnTiltSliderChanged(float value)
+        {
+            TiltSettings.Set(value);
         }
     }
 }
