@@ -4,7 +4,7 @@ namespace TiltMaze
 {
     public static class TiltMath
     {
-        public const float MaxAngle = 15f;
+        public const float MaxAngle = TiltLimit.Max;
 
         public static float ClampAngle(float angle, float maxAngle)
         {

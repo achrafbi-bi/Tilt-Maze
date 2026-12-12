@@ -2,17 +2,19 @@ using UnityEngine;
 
 namespace TiltMaze
 {
-    public class BoardTilt : MonoBehaviour
+    public class BoardTilt : MonoBehaviour, ITiltSource
     {
         [SerializeField] private TiltInput tiltInput;
-        [SerializeField] private float maxAngle = 15f;
         [SerializeField] private float tiltSpeed = 40f; // degrees per second
 
         private Rigidbody body;
+        private float maxAngle = TiltLimit.Max;
         private float pitch;
         private float roll;
         private float maxObserved;
 
+        // x = forward/back, y = left/right (degrees)
+        public Vector2 CurrentAngles => new Vector2(pitch, roll);
         public float CurrentTilt => Mathf.Max(Mathf.Abs(pitch), Mathf.Abs(roll));
 
         private void Awake()
@@ -29,7 +31,23 @@ namespace TiltMaze
                 enabled = false;
                 return;
             }
-            maxAngle = Mathf.Clamp(maxAngle, 0f, TiltMath.MaxAngle);
+            maxAngle = TiltSettings.MaxTilt;
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.OnMaxTiltChanged += HandleMaxTiltChanged;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnMaxTiltChanged -= HandleMaxTiltChanged;
+            Debug.Log($"{name}: max tilt observed = {maxObserved:F2} degrees");
+        }
+
+        private void HandleMaxTiltChanged(float degrees)
+        {
+            maxAngle = TiltLimit.Clamp(degrees);
         }
 
         private void FixedUpdate()
@@ -44,11 +62,6 @@ namespace TiltMaze
 
             maxObserved = Mathf.Max(maxObserved, Mathf.Abs(pitch), Mathf.Abs(roll));
             body.MoveRotation(Quaternion.Euler(pitch, 0f, roll));
-        }
-
-        private void OnDisable()
-        {
-            Debug.Log($"{name}: max tilt observed = {maxObserved:F2} degrees");
         }
     }
 }
