@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 237398491}
   - component: {fileID: 237398490}
   - component: {fileID: 237398489}
+  - component: {fileID: 237398495}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Untagged
@@ -267,12 +268,28 @@ Transform:
   m_GameObject: {fileID: 237398488}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.6, z: 0}
+  m_LocalPosition: {x: -3, y: 0.6, z: -3}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &237398495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237398488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c14374fb2880f494c89b40d70939c4fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TiltMaze.BallRespawn
+  spawnPoint: {fileID: 785509584}
+  checkpoints:
+  - {fileID: 382701375103444497}
+  verticalOffset: 0.5
 --- !u!1001 &418584250
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -361,6 +378,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2962127551682692809, guid: 2f6d2aee8880cc240b94b31dd627c075, type: 3}
+      propertyPath: timer
+      value: 
+      objectReference: {fileID: 452196491}
     - target: {fileID: 8723253120756566606, guid: 2f6d2aee8880cc240b94b31dd627c075, type: 3}
       propertyPath: m_Name
       value: Canvas
@@ -371,6 +392,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2f6d2aee8880cc240b94b31dd627c075, type: 3}
+--- !u!114 &452196491 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8553039845947094693, guid: 4e23e4899d74b2c4aaa8d27ba0cf1fcf, type: 3}
+  m_PrefabInstance: {fileID: 651702401}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbea279130bf92641b6e29ffad922256, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::TiltMaze.LevelTimer
 --- !u!1001 &651702401
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -382,6 +414,10 @@ PrefabInstance:
     - target: {fileID: 798500947796866667, guid: 4e23e4899d74b2c4aaa8d27ba0cf1fcf, type: 3}
       propertyPath: m_Name
       value: LevelFlow
+      objectReference: {fileID: 0}
+    - target: {fileID: 2708137997006490143, guid: 4e23e4899d74b2c4aaa8d27ba0cf1fcf, type: 3}
+      propertyPath: levelNumber
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3230512048281430932, guid: 4e23e4899d74b2c4aaa8d27ba0cf1fcf, type: 3}
       propertyPath: m_LocalPosition.x
@@ -428,6 +464,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e23e4899d74b2c4aaa8d27ba0cf1fcf, type: 3}
+--- !u!4 &785509584 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3599056524102330483, guid: f9cf1a37849151b4cb250f8071e093f4, type: 3}
+  m_PrefabInstance: {fileID: 8926350649930430843}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1007629430
 GameObject:
   m_ObjectHideFlags: 0
@@ -821,6 +862,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9081e81350a3b5f4990f94311c74f285, type: 3}
+--- !u!4 &382701375103444497 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9130287080353831793, guid: 9081e81350a3b5f4990f94311c74f285, type: 3}
+  m_PrefabInstance: {fileID: 382701375103444496}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4602881716370295034
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -888,7 +934,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3599056524102330483, guid: f9cf1a37849151b4cb250f8071e093f4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.75
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 3599056524102330483, guid: f9cf1a37849151b4cb250f8071e093f4, type: 3}
       propertyPath: m_LocalPosition.y
@@ -896,7 +942,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3599056524102330483, guid: f9cf1a37849151b4cb250f8071e093f4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.43
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 3599056524102330483, guid: f9cf1a37849151b4cb250f8071e093f4, type: 3}
       propertyPath: m_LocalRotation.w
