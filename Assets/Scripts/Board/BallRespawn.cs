@@ -11,6 +11,14 @@ namespace TiltMaze
         private readonly CheckpointTracker tracker = new CheckpointTracker();
         private Rigidbody body;
 
+        // Used by MazeBuilder to give the ball the generated spawn point and checkpoints.
+        public void Configure(Transform newSpawnPoint, Transform[] newCheckpoints)
+        {
+            spawnPoint = newSpawnPoint;
+            checkpoints = newCheckpoints;
+            tracker.Reset();
+        }
+
         private void Awake()
         {
             if (!TryGetComponent(out body))
