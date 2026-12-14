@@ -6,6 +6,12 @@ namespace TiltMaze
     {
         [SerializeField] private int index;
 
+        // Used by MazeBuilder for generated checkpoints.
+        public void SetIndex(int newIndex)
+        {
+            index = newIndex;
+        }
+
         private void Awake()
         {
             if (!TryGetComponent(out Collider col) || !col.isTrigger)

@@ -473,6 +473,66 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f9cf1a37849151b4cb250f8071e093f4, type: 3}
+--- !u!1 &534124984
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 534124986}
+  - component: {fileID: 534124985}
+  m_Layer: 0
+  m_Name: 'MazeBuilder '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &534124985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534124984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ebd986e4beeb9e40bc1326a9cb28dd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TiltMaze.MazeBuilder
+  seed: 47
+  columns: 10
+  rows: 7
+  holeCount: 4
+  checkpointCount: 2
+  cellSize: 2
+  wallThickness: 0.3
+  wallHeight: 1.2
+  holeSize: 0.9
+  ballMass: 3
+  ballLinearDamping: 0.3
+  ballAngularDamping: 0.5
+  ballFriction: 0.3
+  ballMaxDepenetration: 2.5
+  ballSolverIterations: 20
+  ballSolverVelocityIterations: 10
+--- !u!4 &534124986
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534124984}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.31101, y: 1.5, z: 3.5716}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1007629430
 GameObject:
   m_ObjectHideFlags: 0
@@ -952,6 +1012,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cube
       objectReference: {fileID: 0}
+    - target: {fileID: 4080534070506891997, guid: 7f0a82280092ffa4e99d0599fa2b16d6, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7297631534858158845, guid: 7f0a82280092ffa4e99d0599fa2b16d6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.14
@@ -1369,3 +1433,4 @@ SceneRoots:
   - {fileID: 2064999989}
   - {fileID: 1228612188}
   - {fileID: 303632996}
+  - {fileID: 534124986}
