@@ -62,6 +62,8 @@ namespace TiltMaze
         private readonly List<int> checkpointIdx = new List<int>();
         private readonly Dictionary<Vector2Int, HoleInfo> holes = new Dictionary<Vector2Int, HoleInfo>();
 
+        // Read-only: SessionLogger writes the seed in the CSV.
+        public int Seed => seed;
         private void Awake()
         {
             if (columns < 3 || rows < 3)
