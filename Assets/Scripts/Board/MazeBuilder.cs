@@ -21,12 +21,21 @@ namespace TiltMaze
         [SerializeField] private float wallHeight = 1.2f;
         [SerializeField] private float holeSize = 0.9f;
 
+        [Header("Colors (change them per level)")]
+        [SerializeField] private Color floorColor = new Color(0.82f, 0.68f, 0.47f);
+        [SerializeField] private Color wallColor = new Color(0.36f, 0.22f, 0.13f);
+        [SerializeField] private Color trailColor = new Color(1f, 1f, 1f, 0.8f);
+
+        [Header("Ice patches (slippery floor)")]
+        [SerializeField] private int iceCount = 0;
+        [SerializeField] private int iceLength = 2;
+
         [Header("Ball feel (heavy, no bounce)")]
         [SerializeField] private float ballMass = 3f;
-        [SerializeField] private float ballLinearDamping = 0.6f;
+        [SerializeField] private float ballLinearDamping = 0.3f;
         [SerializeField] private float ballAngularDamping = 0.5f;
         [SerializeField] private float ballFriction = 0.3f;
-        [SerializeField] private float ballMaxDepenetration = 1.5f;
+        [SerializeField] private float ballMaxDepenetration = 2.5f;
         [SerializeField] private int ballSolverIterations = 20;
         [SerializeField] private int ballSolverVelocityIterations = 10;
 
@@ -38,10 +47,10 @@ namespace TiltMaze
             Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down
         };
         private static readonly float[] HoleFractions = { 0.19f, 0.68f, 0.29f, 0.83f };
+        private static readonly float[] IceFractions = { 0.52f, 0.80f, 0.35f };
         private static readonly int[] Offsets = { 0, 1, -1, 2, -2, 3, -3 };
 
-        private static readonly Color FloorColor = new Color(0.82f, 0.68f, 0.47f);
-        private static readonly Color WallColor = new Color(0.36f, 0.22f, 0.13f);
+        private static readonly Color IceColor = new Color(0.70f, 0.90f, 1.00f);
         private static readonly Color GoalColor = new Color(0.20f, 0.80f, 0.35f);
         private static readonly Color CheckpointColor = new Color(0.20f, 0.50f, 0.90f);
 
@@ -61,9 +70,12 @@ namespace TiltMaze
         private List<Vector2Int> path;
         private readonly List<int> checkpointIdx = new List<int>();
         private readonly Dictionary<Vector2Int, HoleInfo> holes = new Dictionary<Vector2Int, HoleInfo>();
+        private readonly HashSet<Vector2Int> iceCells = new HashSet<Vector2Int>();
+        private PhysicsMaterial iceMaterial;
 
         // Read-only: SessionLogger writes the seed in the CSV.
         public int Seed => seed;
+
         private void Awake()
         {
             if (columns < 3 || rows < 3)
@@ -98,6 +110,7 @@ namespace TiltMaze
             path = FindPath(new Vector2Int(0, 0), new Vector2Int(columns - 1, rows - 1));
             ChooseCheckpoints();
             ChooseHoles();
+            ChooseIce();
 
             root = new GameObject("GeneratedMaze").transform;
             root.SetParent(board, false);
@@ -251,6 +264,31 @@ namespace TiltMaze
             }
         }
 
+        private void ChooseIce()
+        {
+            for (int k = 0; k < iceCount && k < IceFractions.Length; k++)
+            {
+                int target = Mathf.FloorToInt(path.Count * IceFractions[k]);
+                foreach (int offset in Offsets)
+                {
+                    int first = target + offset;
+                    int last = first + Mathf.Max(1, iceLength) - 1;
+                    if (first < 2 || last > path.Count - 3) continue;
+
+                    bool free = true;
+                    for (int i = first; i <= last; i++)
+                    {
+                        Vector2Int cell = path[i];
+                        if (holes.ContainsKey(cell) || iceCells.Contains(cell) || checkpointIdx.Contains(i)) free = false;
+                    }
+                    if (!free) continue;
+
+                    for (int i = first; i <= last; i++) iceCells.Add(path[i]);
+                    break;
+                }
+            }
+        }
+
         // ---------- geometry ----------
 
         private Vector3 CellCenter(Vector2Int cell, float y)
@@ -267,7 +305,8 @@ namespace TiltMaze
                 {
                     Vector2Int cell = new Vector2Int(c, r);
                     bool isHole = c < columns && holes.ContainsKey(cell);
-                    bool solid = c < columns && !isHole;
+                    bool isIce = c < columns && iceCells.Contains(cell);
+                    bool solid = c < columns && !isHole && !isIce;
 
                     if (solid && runStart < 0) runStart = c;
                     if (!solid && runStart >= 0)
@@ -277,6 +316,12 @@ namespace TiltMaze
                         runStart = -1;
                     }
                     if (isHole) AddHoleFloor(cell, holes[cell]);
+                    if (isIce)
+                    {
+                        float ix = origin.x + c * cellSize;
+                        float iz = origin.y + r * cellSize;
+                        AddFloor(ix, iz, ix + cellSize, iz + cellSize, GetIceMaterial(), IceColor);
+                    }
                 }
             }
         }
@@ -329,13 +374,33 @@ namespace TiltMaze
 
         private void AddFloor(float x0, float z0, float x1, float z1)
         {
+            AddFloor(x0, z0, x1, z1, null, floorColor);
+        }
+
+        private PhysicsMaterial GetIceMaterial()
+        {
+            if (iceMaterial == null)
+            {
+                iceMaterial = new PhysicsMaterial("Ice");
+                iceMaterial.dynamicFriction = 0.02f;
+                iceMaterial.staticFriction = 0.02f;
+                iceMaterial.bounciness = 0f;
+                iceMaterial.frictionCombine = PhysicsMaterialCombine.Minimum;
+                iceMaterial.bounceCombine = PhysicsMaterialCombine.Minimum;
+            }
+            return iceMaterial;
+        }
+
+        private void AddFloor(float x0, float z0, float x1, float z1, PhysicsMaterial material, Color color)
+        {
             const float overlap = 0.04f;
             GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
             go.name = "Floor";
             go.transform.SetParent(root, false);
             go.transform.localPosition = new Vector3((x0 + x1) * 0.5f, FloorTop - FloorThickness * 0.5f, (z0 + z1) * 0.5f);
             go.transform.localScale = new Vector3(x1 - x0 + overlap, FloorThickness, z1 - z0 + overlap);
-            Paint(go, FloorColor);
+            if (material != null && go.TryGetComponent(out Collider floorCollider)) floorCollider.sharedMaterial = material;
+            Paint(go, color);
         }
 
         private void BuildWalls()
@@ -384,7 +449,7 @@ namespace TiltMaze
             go.transform.SetParent(root, false);
             go.transform.localPosition = localPosition;
             go.transform.localScale = size;
-            Paint(go, WallColor);
+            Paint(go, wallColor);
         }
 
         // ---------- spawn, checkpoints, goal, fall zone ----------
@@ -474,6 +539,27 @@ namespace TiltMaze
                 material.frictionCombine = PhysicsMaterialCombine.Average;
                 col.sharedMaterial = material;
             }
+
+            AddTrail(ball);
+        }
+
+        private void AddTrail(Transform ball)
+        {
+            if (ball.TryGetComponent(out TrailRenderer existing)) return;
+
+            Shader shader = Shader.Find("Sprites/Default");
+            if (shader == null) shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (shader == null) return; // no trail rather than an error
+
+            TrailRenderer trail = ball.gameObject.AddComponent<TrailRenderer>();
+            trail.time = 0.5f;
+            trail.startWidth = 0.3f;
+            trail.endWidth = 0f;
+            trail.minVertexDistance = 0.05f;
+            trail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            trail.material = new Material(shader);
+            trail.startColor = trailColor;
+            trail.endColor = new Color(trailColor.r, trailColor.g, trailColor.b, 0f);
         }
 
         private void FrameCamera()
