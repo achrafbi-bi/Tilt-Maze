@@ -6,9 +6,9 @@ namespace TiltMaze
     public static class SessionCsv
     {
         public const string Header =
-            "date,level,time_s,falls,highest_checkpoint,max_tilt_deg,mean_abs_pitch_deg,mean_abs_roll_deg";
+            "date,level,time_s,falls,highest_checkpoint,max_tilt_deg,mean_abs_pitch_deg,mean_abs_roll_deg,seed";
 
-        public static string Row(DateTime when, int level, float seconds, SessionStats stats, float maxTiltDegrees)
+        public static string Row(DateTime when, int level, float seconds, SessionStats stats, float maxTiltDegrees, int seed)
         {
             CultureInfo c = CultureInfo.InvariantCulture;
             return string.Join(",",
@@ -19,7 +19,8 @@ namespace TiltMaze
                 stats.HighestCheckpoint.ToString(c),
                 maxTiltDegrees.ToString("F0", c),
                 stats.MeanAbsPitch.ToString("F2", c),
-                stats.MeanAbsRoll.ToString("F2", c));
+                stats.MeanAbsRoll.ToString(c),
+                seed.ToString(c));
         }
     }
 }

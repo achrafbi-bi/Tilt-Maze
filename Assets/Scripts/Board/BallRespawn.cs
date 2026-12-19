@@ -11,7 +11,6 @@ namespace TiltMaze
         private readonly CheckpointTracker tracker = new CheckpointTracker();
         private Rigidbody body;
 
-        // Used by MazeBuilder to give the ball the generated spawn point and checkpoints.
         public void Configure(Transform newSpawnPoint, Transform[] newCheckpoints)
         {
             spawnPoint = newSpawnPoint;
@@ -66,6 +65,14 @@ namespace TiltMaze
             body.linearVelocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
             body.position = target.position + Vector3.up * verticalOffset;
+        }
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("FallZone"))
+            {
+                Debug.Log("Chue détectée");
+                GameEvents.RaiseBallFell();
+            }
         }
     }
 }

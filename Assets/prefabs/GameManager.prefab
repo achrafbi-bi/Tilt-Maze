@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8900234334381607125}
   - component: {fileID: 7685627966680267996}
+  - component: {fileID: 8512917389710073084}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -44,3 +45,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fa3f2bf56daee544aeabd6e093a8049, type: 3}
   m_Name: 
   m_EditorClassIdentifier: NewAssembly::TiltMaze.BestTimeStorage
+--- !u!114 &8512917389710073084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930859007680963456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ccb9c4837543044f8c3b35369112b27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TiltMaze.GameManager

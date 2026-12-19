@@ -335,23 +335,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &580003313 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 930859007680963456, guid: faea625f70e092d418b3bd878ad809c6, type: 3}
-  m_PrefabInstance: {fileID: 7128677863144843114}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &580003316
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 580003313}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ccb9c4837543044f8c3b35369112b27, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: NewAssembly::TiltMaze.GameManager
 --- !u!1 &689659223
 GameObject:
   m_ObjectHideFlags: 0
@@ -795,10 +778,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 930859007680963456, guid: faea625f70e092d418b3bd878ad809c6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 580003316}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: faea625f70e092d418b3bd878ad809c6, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

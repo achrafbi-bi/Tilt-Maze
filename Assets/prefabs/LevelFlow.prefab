@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 3230512048281430932}
   - component: {fileID: 2708137997006490143}
   - component: {fileID: 8553039845947094693}
-  - component: {fileID: 792676544279976915}
   m_Layer: 0
   m_Name: LevelFlow
   m_TagString: Untagged
@@ -60,15 +59,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbea279130bf92641b6e29ffad922256, type: 3}
   m_Name: 
   m_EditorClassIdentifier: NewAssembly::TiltMaze.LevelTimer
---- !u!114 &792676544279976915
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 798500947796866667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ccb9c4837543044f8c3b35369112b27, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: NewAssembly::TiltMaze.GameManager

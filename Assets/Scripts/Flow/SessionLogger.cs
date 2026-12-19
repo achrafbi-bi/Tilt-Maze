@@ -6,23 +6,20 @@ namespace TiltMaze
 {
     public class SessionLogger : MonoBehaviour
     {
-        [SerializeField] private MonoBehaviour tiltSource;   // le BoardTilt d'A
-
         private readonly SessionStats _stats = new SessionStats();
         private ITiltSource _tilt;
         private bool _recording;
 
         public static string FilePath =>
-            Path.Combine(Application.persistentDataPath, "tiltmaze_sessions.csv");
+            Path.Combine(Application.persistentDataPath, "tiltmaze_sessions_v2.csv");
 
-        // Le bilan lit ce résumé juste après la fin du niveau.
         public event Action<int, SessionStats> LevelSummarized;
 
         private void Awake()
         {
-            _tilt = tiltSource as ITiltSource;
+            _tilt = FindFirstObjectByType<BoardTilt>();
             if (_tilt == null)
-                Debug.LogError(name + " : 'tiltSource' est vide ou n'implémente pas ITiltSource", this);
+                Debug.LogWarning(name + " : aucun BoardTilt dans la scène, l'inclinaison moyenne sera 0", this);
             Debug.Log("CSV des séances : " + FilePath);
         }
 
@@ -62,14 +59,20 @@ namespace TiltMaze
         {
             if (!_recording || _tilt == null) return;
             Vector2 angles = _tilt.CurrentAngles;
-            _stats.AddSample(angles.x, angles.y, Time.deltaTime);   // 0 en pause : la pause ne fausse rien
+            _stats.AddSample(angles.x, angles.y, Time.deltaTime);
         }
 
         private void OnLevelCompleted(int level, float seconds)
         {
             _recording = false;
-            AppendRow(SessionCsv.Row(DateTime.Now, level, seconds, _stats, TiltSettings.MaxTilt));
+            AppendRow(SessionCsv.Row(DateTime.Now, level, seconds, _stats, TiltSettings.MaxTilt, ReadSeed()));
             LevelSummarized?.Invoke(level, _stats);
+        }
+
+        private static int ReadSeed()
+        {
+            MazeBuilder maze = FindFirstObjectByType<MazeBuilder>();
+            return maze != null ? maze.Seed : -1;
         }
 
         private static void AppendRow(string row)
