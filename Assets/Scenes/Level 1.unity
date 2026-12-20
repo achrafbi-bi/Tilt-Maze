@@ -786,22 +786,6 @@ PrefabInstance:
       propertyPath: summaryText
       value: 
       objectReference: {fileID: 433770670}
-    - target: {fileID: 463604446068679528, guid: 2f6d2aee8880cc240b94b31dd627c075, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 2042471618}
-    - target: {fileID: 463604446068679528, guid: 2f6d2aee8880cc240b94b31dd627c075, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: LoadNextButton
-      objectReference: {fileID: 0}
-    - target: {fileID: 463604446068679528, guid: 2f6d2aee8880cc240b94b31dd627c075, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: TiltMaze.LevelLoader, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 463604446068679528, guid: 2f6d2aee8880cc240b94b31dd627c075, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 1162479314328790726, guid: 2f6d2aee8880cc240b94b31dd627c075, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -396
