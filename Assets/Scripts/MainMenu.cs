@@ -26,6 +26,8 @@ namespace TiltMaze
 
         private void RefreshRecords()
         {
+            if (recordsText == null) return; // l'erreur est déjà signalée dans Awake
+
             var text = new StringBuilder();
             for (int level = 1; level <= GameManager.LevelCount; level++)
             {
