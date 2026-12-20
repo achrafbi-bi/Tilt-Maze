@@ -2064,9 +2064,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c70215e4ecfd13a408caf152fe0c1072, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TiltMaze.PauseMenu
-  pauseAction: {fileID: 0}
-  panel: {fileID: 0}
-  tiltSlider: {fileID: 0}
+  pauseAction: {fileID: -1890310131767925227, guid: 8ed3205adfd19b64ca5def923682b30c, type: 3}
+  panel: {fileID: 2572992764417509411}
+  tiltSlider: {fileID: 7452375695988888758}
 --- !u!114 &420422411443034045
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2079,8 +2079,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73fd16e47b882df4687b9c2b3deac180, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TiltMaze.SessionSummaryView
-  logger: {fileID: 0}
-  summaryText: {fileID: 0}
+  logger: {fileID: 964265611526799467}
+  summaryText: {fileID: 8303999518125561816}
 --- !u!1 &8742971758981002770
 GameObject:
   m_ObjectHideFlags: 0
