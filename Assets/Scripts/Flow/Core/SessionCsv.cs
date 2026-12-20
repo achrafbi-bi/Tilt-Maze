@@ -19,7 +19,7 @@ namespace TiltMaze
                 stats.HighestCheckpoint.ToString(c),
                 maxTiltDegrees.ToString("F0", c),
                 stats.MeanAbsPitch.ToString("F2", c),
-                stats.MeanAbsRoll.ToString(c),
+                stats.MeanAbsRoll.ToString("F2", c),
                 seed.ToString(c));
         }
     }
