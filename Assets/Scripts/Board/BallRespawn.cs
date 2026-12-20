@@ -66,13 +66,6 @@ namespace TiltMaze
             body.angularVelocity = Vector3.zero;
             body.position = target.position + Vector3.up * verticalOffset;
         }
-        private void OnTriggerEnter(Collider other)
-        {
-            if (other.CompareTag("FallZone"))
-            {
-                Debug.Log("Chue détectée");
-                GameEvents.RaiseBallFell();
-            }
-        }
+       
     }
 }
